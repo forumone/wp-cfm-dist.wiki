@@ -15,7 +15,7 @@ A set of Configuration Items with a logical grouping
 ![Configuration bundle screenshot](https://i.imgur.com/lmAyj8D.png)
 
 ### Provider
-A Wordpress plugin or [custom class](https://github.com/forumone/wp-cfm/tree/master/includes/integrations) that provides the actual list, import and export functionality for Configuration Items.
+A WordPress plugin or [custom class](https://github.com/forumone/wp-cfm/tree/master/includes/integrations) that provides the actual list, import and export functionality for Configuration Items.
 
 #### Built-in configuration providers
 * [WPCFM_Advanced_Custom_Fields](https://github.com/forumone/wp-cfm/blob/master/includes/integrations/acf.php)
