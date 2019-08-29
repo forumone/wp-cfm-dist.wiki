@@ -1,0 +1,1 @@
+## Registering a custom configuration provider
