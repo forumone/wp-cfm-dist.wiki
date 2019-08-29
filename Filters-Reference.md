@@ -66,7 +66,7 @@ add_filter( 'wpcfm_config_format', 'use_yaml_config_format' );
 
 ### `wpcfm_multi_env`
 
-Allows to activate and register multiple environments to manage different configurations. Works in conjunction with `wpcfm_current_env`. Check with your hosting what are the environment names they use.
+Allows to activate and register multiple environments to manage different configurations. Works in conjunction with [`wpcfm_current_env`](https://github.com/forumone/wp-cfm/wiki/Filters-Reference#wpcfm_current_env). Check with your hosting what are the environment names they use.
 
 
 ```php
@@ -75,7 +75,9 @@ Allows to activate and register multiple environments to manage different config
  */
 function enable_multi_env() {
     // Define an array containing the hosting environment names. 
-    // Or detect these with your own code logic if all are available in `$_ENV`. 
+    // Or detect these with your own code logic if all are available in `$_ENV` or `$_SERVER` super-globals. 
+    // ...
+
     $environments = [
         'dev',
         'stage',
@@ -86,7 +88,7 @@ function enable_multi_env() {
 add_filter( 'wpcfm_multi_env', 'enable_multi_env' );
 ```
 
-> The WP-CFM plugin detects and registers [Pantheon environment](https://pantheon.io/docs/read-environment-config) names (`dev`, `test`, `live`) out of the box when is running on [Pantheon](https://pantheon.io) hosting. This filter can also be used to override the automatically detected Pantheon environments.
+> The WP-CFM plugin detects and registers [Pantheon environment](https://pantheon.io/docs/read-environment-config) names (`dev`, `test`, `live`) out of the box when is running on [Pantheon](https://pantheon.io) hosting. This filter can also be used to override/modify the automatically detected Pantheon environments.
 
 ***
 
@@ -98,21 +100,20 @@ Defines the current environment the WordPress site is running when [`wpcfm_multi
 
 ```php
 /**
- * @return array
+ * @return string
  */
-function enable_multi_env() {
-    // Define an array containing the hosting environment names. 
-    // Or detect these with your own code logic if all are available in `$_ENV`. 
-    $environments = [
-        'dev',
-        'stage',
-        'prod'
-    ];
-    return $environments;
+function set_current_env() {
+    // Detect with your own code logic the current environment the WordPress site is running.
+    // Generally this will be defined in a constant inside `$_ENV` or `$_SERVER` super-globals.
+    // ...
+
+    $current_env = 'dev';
+
+    return $current_env;
 }
-add_filter( 'wpcfm_multi_env', 'enable_multi_env' );
+add_filter( 'wpcfm_current_env', 'set_current_env' );
 ```
 
-> The WP-CFM plugin detects and registers [Pantheon environment](https://pantheon.io/docs/read-environment-config) names (`dev`, `test`, `live`) out of the box when is running on [Pantheon](https://pantheon.io) hosting. This filter can also be used to override the automatically detected Pantheon environments.
+> On [Pantheon](https://pantheon.io) hosting the current running environment name will be automatically detected by reading the `PANTHEON_ENVIRONMENT` constant. This filter can also be used to override/modify this value.
 
 ***
