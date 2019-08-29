@@ -2,7 +2,7 @@
 Registers custom settings to track with WP-CFM. New registered configuration items will display at the bottom of the bundle window expanded.
 ```php
 /**
- * @param array $items Associative array of configuration items
+ * @param array $items - Associative array of configuration items
  * @return array
  */
 function my_configuration_items( $items ) {
@@ -29,10 +29,10 @@ Tells WP-CFM how to import custom settings to the WordPress database.
 
 ```php
 /**
- * $params['name']          The option name
- * $params['group']         The option group
- * $params['old_value']     The current DB value that will get overwritten
- * $params['new_value']     The new DB value
+ * @param string $params['name']       - The option name
+ * @param string $params['group']      - The option group
+ * @param mixed $params['old_value']   - The current DB value that will get overwritten
+ * @param mixed $params['new_value']   - The new DB value
  */
 function my_pull_callback( $params ) {
     if ( 'myprefix_data' == $params['name'] ) {
@@ -51,7 +51,7 @@ Allows changing WP-CFM configuration files to a different format, e.g. YAML inst
 
 ```php
 /**
- * @param string $format The default 'json' format.
+ * @param string $format - Default is 'json' format.
  * @return string
  */
 function use_yaml_config_format( $format ) {
@@ -71,9 +71,10 @@ Allows to activate and register multiple environments to manage different config
 
 ```php
 /**
- * @return array
+ * @param array $environments - Default is an empty array [] meaning multi environment config is disabled.
+ * @return array 
  */
-function enable_multi_env() {
+function enable_multi_env( $environments ) {
     // Define an array containing the hosting environment names. 
     // Or detect these with your own code logic if all are available in `$_ENV` or `$_SERVER` super-globals. 
     // ...
@@ -83,6 +84,7 @@ function enable_multi_env() {
         'stage',
         'prod'
     ];
+
     return $environments;
 }
 add_filter( 'wpcfm_multi_env', 'enable_multi_env' );
@@ -100,16 +102,17 @@ Defines the current environment the WordPress site is running when [`wpcfm_multi
 
 ```php
 /**
- * @return string
+ * @param string $env - Default is an empty string ''.
+ * @return string 
  */
-function set_current_env() {
+function set_current_env( $env ) {
     // Detect with your own code logic the current environment the WordPress site is running.
     // Generally this will be defined in a constant inside `$_ENV` or `$_SERVER` super-globals.
     // ...
 
-    $current_env = 'dev';
+    $env = 'dev';
 
-    return $current_env;
+    return $env;
 }
 add_filter( 'wpcfm_current_env', 'set_current_env' );
 ```
@@ -117,3 +120,85 @@ add_filter( 'wpcfm_current_env', 'set_current_env' );
 > On [Pantheon](https://pantheon.io) hosting the current running environment name will be automatically detected by reading the `PANTHEON_ENVIRONMENT` constant. This filter can also be used to override/modify this value.
 
 ***
+
+
+### `wpcfm_is_ssot`
+
+Sets WP-CFM bundle's config files as the [Single Source of Truth (SSOT)](https://en.wikipedia.org/wiki/Single_source_of_truth). Making this filter return `true` will skip loading from the WordPress database the tracked plugin options on WP-CFM. Then instead it will read and apply them directly from the bundle's configuration files in the filesystem.
+
+
+```php
+/**
+ * @param bool $is_ssot - Default is false
+ * @return bool
+ */
+add_filter( 'wpcfm_is_ssot', '__return_true' );
+```
+
+> Uses [`pre_option_{$option}`](https://developer.wordpress.org/reference/hooks/pre_option_option/) filter.
+
+***
+
+
+### `wpcfm_config_use_yaml_diff`
+
+Allows to disable the YAML format style in the Diff Viewer. If disabled, array values will be shown as a plain serialized array string, same how they are saved into the database.
+
+
+```php
+/**
+ * @param bool $use_yaml_diff - Default is true
+ * @return bool
+ */
+add_filter( 'wpcfm_config_use_yaml_diff', '__return_false' );
+```
+
+
+***
+
+
+### `wpcfm_config_dir`
+
+Allows to filter the server path of the directory that contains the WP-CFM bundle's config files.
+
+
+```php
+/**
+ * @param string $config_dir - Default is "<root>/wp-content/config"
+ * @return string
+ */
+function change_config_dir( $config_dir ) {
+    // Change default path to $config_dir
+    // ...
+
+    $config_dir = $_SERVER['DOCUMENT_ROOT'] . '/private/config';
+
+    return $config_dir;
+}
+add_filter( 'wpcfm_config_dir', 'change_config_dir' );
+```
+
+
+***
+
+
+### `wpcfm_config_url`
+
+Allows to filter the URL to the directory that contains the WP-CFM bundle's config files.
+
+
+```php
+/**
+ * @param string $config_url - Default is "<domain>/wp-content/config"
+ * @return string
+ */
+function change_config_url( $config_url ) {
+    // Change default URL to $config_url
+    // ...
+
+    $config_url = WP_HOME . '/private/config';
+
+    return $config_url;
+}
+add_filter( 'wpcfm_config_url', 'change_config_url' );
+```
