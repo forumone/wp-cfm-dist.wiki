@@ -93,7 +93,7 @@ add_filter( 'wpcfm_multi_env', 'enable_multi_env' );
 
 ### `wpcfm_current_env`
 
-Defines the current environment the WordPress site is running when [`wpcfm_multi_env`](https://github.com/forumone/wp-cfm/wiki/_new#wpcfm_multi_env) enables the multi environment feature.
+Defines the current environment the WordPress site is running when [`wpcfm_multi_env`](https://github.com/forumone/wp-cfm/wiki/Filters-Reference#wpcfm_multi_env) enables the multi environment feature.
 
 
 ```php
