@@ -18,7 +18,7 @@ In order to avoid large merge conflicts, merges should occur early and often. Do
 
 ## Preparing a Release
 
-When `develop` is at a state where it's ready to form a new release, create a new `release` branch off of `develop`, or merge `develop' into the existing `release` branch. Updates to the `release` branch will trigger a version number bump, changelog updates, and a new build for the release.
+When `develop` is at a state where it's ready to form a new release, create a new `release` branch off of `develop`, or merge `develop` into the existing `release` branch. Updates to the `release` branch will trigger a version number bump, changelog updates, and a new build for the release.
 
 ### Versioning
 
